@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Don't Tap Wrong Color</title>
+  <style>
+    :root {
+      --bg: #0f0f14;
+      --surface: #1a1a24;
+      --border: #2a2a3a;
+      --accent-red: #ff3b55;
+      --accent-blue: #3b8fff;
+      --accent-green: #3bffb0;
+      --accent-yellow: #ffd93b;
+      --text-primary: #f0f0f8;
+      --text-secondary: #9090b0;
+      --text-muted: #5a5a7a;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────── */
+    header {
+      padding: 48px 24px 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(255,59,85,.08) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(59,143,255,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .dots-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    .dot:nth-child(1) { background: var(--accent-red);    animation-delay: 0s; }
+    .dot:nth-child(2) { background: var(--accent-blue);   animation-delay: .3s; }
+    .dot:nth-child(3) { background: var(--accent-green);  animation-delay: .6s; }
+    .dot:nth-child(4) { background: var(--accent-yellow); animation-delay: .9s; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: .55; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.15); }
+    }
+
+    .app-title {
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -.5px;
+      color: var(--text-primary);
+    }
+
+    .page-label {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .effective-date {
+      margin-top: 14px;
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* ── Main layout ─────────────────────────── */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ── Intro blurb ─────────────────────────── */
+    .intro {
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Section cards ───────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .icon-red    { background: rgba(255,59,85,.15);  }
+    .icon-blue   { background: rgba(59,143,255,.15); }
+    .icon-green  { background: rgba(59,255,176,.15); }
+    .icon-yellow { background: rgba(255,217,59,.15); }
+    .icon-purple { background: rgba(180,59,255,.15); }
+    .icon-orange { background: rgba(255,140,59,.15); }
+    .icon-pink   { background: rgba(255,59,200,.15); }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-body {
+      padding: 16px 20px 18px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    .card-body p + p { margin-top: 10px; }
+
+    /* ── List inside cards ───────────────────── */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* ── Choices list ────────────────────────── */
+    .choice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .choice-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .choice-list li::before {
+      content: '→';
+      color: var(--accent-green);
+      flex-shrink: 0;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* ── Footer ──────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    footer a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot { animation: none; opacity: .8; }
+    }
+
+    @media (max-width: 480px) {
+      .card-body { padding: 14px 16px 16px; }
+      .card-header { padding: 14px 16px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="dots-row">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    <div class="app-title">Don't Tap Wrong Color</div>
+    <div class="page-label">Privacy Policy</div>
+    <span class="effective-date">Effective: June 14, 2026</span>
+  </header>
+
+  <main>
+
+    <p class="intro">
+      Don't Tap Wrong Color is a casual color reflex game. This policy explains what information is used when you play the app.
+    </p>
+
+    <!-- Information We Collect -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon icon-blue">📋</div>
+        <div class="card-title">Information We Collect</div>
+      </div>
+      <div class="card-body">
+        <p>We do not create accounts, ask for your name, collect your contacts, or collect precise location.</p>
+        <p>The app stores gameplay data locally on your device, such as:</p>
+        <div class="tag-list">
+          <span class="tag">Best score</span>
+          <span class="tag">Total games</span>
+          <span class="tag">Coins</span>
+          <span class="tag">Achievements</span>
+          <span class="tag">Sound settings</span>
+          <span class="tag">Haptic settings</span>
+          <span class="tag">Reminder settings</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ads -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon icon-yellow">📢</div>
+        <div class="card-title">Ads</div>
+      </div>
+      <div class="card-body">
+        <p>The app uses Google AdMob to show ads. Google and its partners may collect device information, advertising identifiers, approximate location, ad interactions, and app activity to provide, limit, measure, and improve ads.</p>
+        <p>Google handles this data under its own privacy policies and ad controls.</p>
+      </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon icon-green">🔔</div>
+        <div class="card-title">Notifications</div>
+      </div>
+      <div class="card-body">
+        <p>If reminders are enabled, the app schedules local reminder notifications. Notification preferences are stored on your device and can be changed in Settings or through Android system settings.</p>
+      </div>
+    </div>
+
+    <!-- Sharing & External Links -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon icon-orange">🔗</div>
+        <div class="card-title">Sharing &amp; External Links</div>
+      </div>
+      <div class="card-body">
+        <p>The share button opens your device share sheet. The rate button opens Google Play. Any information shared through another app or website is handled by that service.</p>
+      </div>
+    </div>
+
+    <!-- Your Choices -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon icon-purple">⚙️</div>
+        <div class="card-title">Your Choices</div>
+      </div>
+      <div class="card-body">
+        <ul class="choice-list">
+          <li>Disable sound, haptics, and reminders in the app settings.</li>
+          <li>Reset locally stored game data by clearing app storage or uninstalling the app.</li>
+          <li>Manage ad personalization in your Google and Android settings.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Children -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon icon-red">👶</div>
+        <div class="card-title">Children</div>
+      </div>
+      <div class="card-body">
+        <p>The app is designed for a general audience and does not knowingly collect personal information from children.</p>
+      </div>
+    </div>
+
+    <!-- Changes -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon icon-green">🔄</div>
+        <div class="card-title">Changes</div>
+      </div>
+      <div class="card-body">
+        <p>This policy may be updated when the app changes. The effective date at the top of this page will be updated when a new version is published.</p>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon icon-pink">✉️</div>
+        <div class="card-title">Contact</div>
+      </div>
+      <div class="card-body">
+        <p>For privacy questions, contact the developer through the contact email shown on the Google Play listing for this app.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Don't Tap Wrong Color &nbsp;·&nbsp; All rights reserved
+  </footer>
+
+</body>
+</html>
